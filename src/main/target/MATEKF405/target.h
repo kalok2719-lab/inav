@@ -16,10 +16,6 @@
 #define I2C2_SDA                PB11
 #define DEFAULT_I2C_BUS         BUS_I2C2
 
-#define USE_IMU_MPU6050
-#define MPU6050_I2C_BUS         BUS_I2C2
-#define IMU_MPU6050_ALIGN       CW0_DEG
-
 #define USE_IMU_MPU6500
 #define MPU6500_I2C_BUS         BUS_I2C2
 #define IMU_MPU6500_ALIGN       CW0_DEG
@@ -32,6 +28,7 @@
 
 // *************** UART & USB VCP *******************
 #define USE_VCP
+#define VBUS_SENSING_DISABLED
 
 #define USE_UART1
 #define UART1_RX_PIN            PB7
