@@ -50,7 +50,7 @@
 
 // *************** RX (PPM on PA3) ******************
 #define USE_RX_PPM
-#define DEFAULT_RX_TYPE         RX_TYPE_PPM
+#define DEFAULT_RX_TYPE         RX_TYPE_NONE
 
 // *************** ADC *****************************
 #define USE_ADC
