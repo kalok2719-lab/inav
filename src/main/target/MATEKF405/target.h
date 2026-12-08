@@ -16,6 +16,10 @@
 #define I2C2_SDA                PB11
 #define DEFAULT_I2C_BUS         BUS_I2C2
 
+#define USE_IMU_MPU6050
+#define MPU6050_I2C_BUS         BUS_I2C2
+#define IMU_MPU6050_ALIGN       CW0_DEG
+
 #define USE_IMU_MPU6500
 #define MPU6500_I2C_BUS         BUS_I2C2
 #define IMU_MPU6500_ALIGN       CW0_DEG
@@ -24,13 +28,18 @@
 #define USE_BARO
 #define BARO_I2C_BUS            BUS_I2C2
 #define USE_BARO_BMP280
+#define USE_BARO_BMP085
 
 // *************** UART & USB VCP *******************
 #define USE_VCP
 
 #define USE_UART1
-#define UART1_RX_PIN            PA10
-#define UART1_TX_PIN            PA9
+#define UART1_RX_PIN            PB7
+#define UART1_TX_PIN            PB6
+
+#define USE_UART2
+#define UART2_RX_PIN            PA3
+#define UART2_TX_PIN            PA2
 
 #define USE_UART4
 #define UART4_RX_PIN            PA1
@@ -40,11 +49,13 @@
 #define UART6_RX_PIN            PC7
 #define UART6_TX_PIN            PC6
 
-#define SERIAL_PORT_COUNT       4
+#define SERIAL_PORT_COUNT       5
 
-// *************** RX (PPM on PA3) ******************
+// *************** RX (PPM / iBUS / SBUS) ***********
 #define USE_RX_PPM
-#define DEFAULT_RX_TYPE         RX_TYPE_NONE
+#define DEFAULT_RX_TYPE         RX_TYPE_SERIAL
+#define SERIALRX_PROVIDER       SERIALRX_IBUS
+#define SERIALRX_UART           SERIAL_PORT_USART2
 
 // *************** ADC *****************************
 #define USE_ADC
