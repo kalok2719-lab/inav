@@ -3,10 +3,10 @@
 #define TARGET_BOARD_IDENTIFIER "MKF4"
 #define USBD_PRODUCT_STRING     "MatekF4"
 
-#define LED0                    PB9
-#define LED1                    PC13
+#define LED0                    PC13
+#define LED0_INVERTED
 
-#define BEEPER                  PA14
+#define BEEPER                  PB9
 #define BEEPER_INVERTED
 
 // *************** Gyro & ACC (I2C2 on PB10/PB11) **********************
@@ -27,8 +27,6 @@
 
 // *************** UART & USB VCP *******************
 #define USE_VCP
-#define VBUS_SENSING_PIN        PB12
-#define VBUS_SENSING_ENABLED
 
 #define USE_UART1
 #define UART1_RX_PIN            PA10
@@ -52,9 +50,9 @@
 #define USE_ADC
 #define ADC_INSTANCE                ADC1
 #define ADC1_DMA_STREAM             DMA2_Stream0
-#define ADC_CHANNEL_1_PIN           PC5
-#define ADC_CHANNEL_2_PIN           PC4
-#define ADC_CHANNEL_3_PIN           PB1
+#define ADC_CHANNEL_1_PIN           PC4
+#define ADC_CHANNEL_2_PIN           PC5
+#define ADC_CHANNEL_3_PIN           PB0
 #define VBAT_ADC_CHANNEL            ADC_CHN_1
 #define CURRENT_METER_ADC_CHANNEL   ADC_CHN_2
 #define RSSI_ADC_CHANNEL            ADC_CHN_3
@@ -62,7 +60,7 @@
 #define DEFAULT_FEATURES        (FEATURE_VBAT | FEATURE_TELEMETRY)
 
 #define USE_LED_STRIP
-#define WS2811_PIN              PA15
+#define WS2811_PIN              PB1
 
 #define TARGET_IO_PORTA         0xffff
 #define TARGET_IO_PORTB         0xffff
