@@ -72,14 +72,8 @@ static void mpu6500AccAndGyroInit(gyroDev_t *gyro)
 
     busSetSpeed(dev, BUS_SPEED_INITIALIZATION);
 
-    busWrite(dev, MPU_RA_PWR_MGMT_1, MPU6500_BIT_RESET);
-    delay(100);
-
-    busWrite(dev, MPU_RA_SIGNAL_PATH_RESET, 0x07);      // BIT_GYRO | BIT_ACC | BIT_TEMP
-    delay(100);
-
     busWrite(dev, MPU_RA_PWR_MGMT_1, 0);
-    delay(100);
+    delay(50);
 
     busWrite(dev, MPU_RA_PWR_MGMT_1, INV_CLK_PLL);
     delay(15);
@@ -94,37 +88,25 @@ static void mpu6500AccAndGyroInit(gyroDev_t *gyro)
     delay(15);
 
     busWrite(dev, MPU_RA_SMPLRT_DIV, config->gyroConfigValues[1]);
-    delay(100);
+    delay(50);
 
-    busSetSpeed(dev, BUS_SPEED_FAST);
+    busSetSpeed(dev, BUS_SPEED_STANDARD);
 }
 
 static bool mpu6500DeviceDetect(busDevice_t * dev)
 {
-    uint8_t tmp;
+    uint8_t tmp = 0;
     uint8_t attemptsRemaining = 5;
 
     busSetSpeed(dev, BUS_SPEED_INITIALIZATION);
 
-    busWrite(dev, MPU_RA_PWR_MGMT_1, MPU6500_BIT_RESET);
+    busWrite(dev, MPU_RA_PWR_MGMT_1, 0);
 
     do {
-        delay(150);
+        delay(100);
 
-        busRead(dev, MPU_RA_WHO_AM_I, &tmp);
-
-        switch (tmp) {
-            case MPU6500_WHO_AM_I_CONST:
-            case ICM20608G_WHO_AM_I_CONST:
-            case ICM20601_WHO_AM_I_CONST:
-            case ICM20602_WHO_AM_I_CONST:
-            case ICM20689_WHO_AM_I_CONST:
-                // Compatible chip detected
-                return true;
-
-            default:
-                // Retry detection
-                break;
+        if (busRead(dev, MPU_RA_WHO_AM_I, &tmp) && tmp != 0x00 && tmp != 0xFF) {
+            return true;
         }
     } while (attemptsRemaining--);
 
