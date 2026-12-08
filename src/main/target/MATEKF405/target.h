@@ -9,11 +9,11 @@
 #define BEEPER                  PB9
 #define BEEPER_INVERTED
 
-// *************** Gyro & ACC (I2C2 on PB10/PB11, Address 0x68, ID 0x70) *
+// *************** Gyro & ACC (Software I2C on PB10/PB11, Address 0x68) *
 #define USE_I2C
-#define USE_I2C_DEVICE_2
-#define I2C2_SCL                PB10
-#define I2C2_SDA                PB11
+#define SOFT_I2C
+#define SOFT_I2C_SCL            PB10
+#define SOFT_I2C_SDA            PB11
 #define DEFAULT_I2C_BUS         BUS_I2C2
 
 #define MPU_ADDRESS             0x68
@@ -21,7 +21,7 @@
 #define MPU6500_I2C_BUS         BUS_I2C2
 #define IMU_MPU6500_ALIGN       CW0_DEG
 
-// *************** Baro (I2C2) **********************
+// *************** Baro (Software I2C) ****************
 #define USE_BARO
 #define BARO_I2C_BUS            BUS_I2C2
 #define USE_BARO_BMP280
