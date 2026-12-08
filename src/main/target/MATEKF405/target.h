@@ -9,13 +9,14 @@
 #define BEEPER                  PB9
 #define BEEPER_INVERTED
 
-// *************** Gyro & ACC (I2C2 on PB10/PB11) **********************
+// *************** Gyro & ACC (I2C2 on PB10/PB11, Address 0x70) *********
 #define USE_I2C
 #define USE_I2C_DEVICE_2
 #define I2C2_SCL                PB10
 #define I2C2_SDA                PB11
 #define DEFAULT_I2C_BUS         BUS_I2C2
 
+#define MPU_ADDRESS             0x70
 #define USE_IMU_MPU6500
 #define MPU6500_I2C_BUS         BUS_I2C2
 #define IMU_MPU6500_ALIGN       CW0_DEG
@@ -28,7 +29,6 @@
 
 // *************** UART & USB VCP *******************
 #define USE_VCP
-#define VBUS_SENSING_DISABLED
 
 #define USE_UART1
 #define UART1_RX_PIN            PB7
