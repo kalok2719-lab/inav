@@ -56,8 +56,9 @@
 
 #define SERIAL_PORT_COUNT       4
 
-// *************** RX (PPM on PA3) ******************
-#define DEFAULT_RX_TYPE         RX_TYPE_PPM
+/// *************** RX (PPM on PA3) ******************
+#define USE_RX_PPM
+#define DEFAULT_RX_TYPE         RX_TYPE_NONE
 
 // *************** ADC *****************************
 #define USE_ADC
