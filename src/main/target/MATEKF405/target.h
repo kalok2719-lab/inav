@@ -11,6 +11,7 @@
 
 // *************** Gyro & ACC (Software I2C on PB10/PB11, Address 0x68) *
 #define USE_I2C
+#define USE_I2C_DEVICE_2
 #define SOFT_I2C
 #define SOFT_I2C_SCL            PB10
 #define SOFT_I2C_SDA            PB11
