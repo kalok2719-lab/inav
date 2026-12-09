@@ -48,10 +48,14 @@
 #define IMU_MPU6000_ALIGN       CW270_DEG
 
 #define MPU_ADDRESS             0x68
+
 #define USE_IMU_MPU6050
 #define MPU6050_I2C_BUS         BUS_I2C1
 #define IMU_MPU6050_ALIGN       CW0_DEG
 
+#define USE_IMU_MPU6500
+#define MPU6500_I2C_BUS         BUS_I2C1
+#define IMU_MPU6500_ALIGN       CW0_DEG
 // *************** SD Card **************************
 #define USE_SDCARD
 #define USE_SDCARD_SPI
