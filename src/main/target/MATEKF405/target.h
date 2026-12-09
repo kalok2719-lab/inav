@@ -1,3 +1,20 @@
+/*
+ * This file is part of Cleanflight.
+ *
+ * Cleanflight is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Cleanflight is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Cleanflight.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 #pragma once
 
 #define TARGET_BOARD_IDENTIFIER "MKF4"
@@ -10,13 +27,13 @@
 #define BEEPER                  PC13
 #define BEEPER_INVERTED
 
-// *************** Gyro & ACC (I2C1 on PB6/PB7) ****************
+// *************** Gyro & ACC **********************
 #define USE_SPI
 #define USE_SPI_DEVICE_1
 
 #define SPI1_SCK_PIN            PA5
-#define SPI1_MISO_PIN           PA6
-#define SPI1_MOSI_PIN           PA7
+#define SPI1_MISO_PIN   	    PA6
+#define SPI1_MOSI_PIN   	    PA7
 
 #define MPU_ADDRESS             0x68
 #define USE_IMU_MPU6500
@@ -31,8 +48,8 @@
 
 #define USE_SPI_DEVICE_3
 #define SPI3_SCK_PIN            PB3
-#define SPI3_MISO_PIN           PB4
-#define SPI3_MOSI_PIN           PB5
+#define SPI3_MISO_PIN   	    PB4
+#define SPI3_MOSI_PIN   	    PB5
 
 #define ENABLE_BLACKBOX_LOGGING_ON_SDCARD_BY_DEFAULT
 
@@ -45,8 +62,8 @@
 // *************** OSD *****************************
 #define USE_SPI_DEVICE_2
 #define SPI2_SCK_PIN            PB13
-#define SPI2_MISO_PIN           PB14
-#define SPI2_MOSI_PIN           PB15
+#define SPI2_MISO_PIN   	    PB14
+#define SPI2_MOSI_PIN   	    PB15
 
 #define USE_MAX7456
 #define MAX7456_SPI_BUS         BUS_SPI2
@@ -77,7 +94,15 @@
 #define UART5_RX_PIN            PD2
 #define UART5_TX_PIN            PC12
 
-#define SERIAL_PORT_COUNT       6
+#define USE_SOFTSERIAL1
+#define SOFTSERIAL_1_RX_PIN      PA1  //RX4
+#define SOFTSERIAL_1_TX_PIN      PA0  //TX4
+
+#define USE_SOFTSERIAL2
+#define SOFTSERIAL_2_RX_PIN      PA2  //TX2
+#define SOFTSERIAL_2_TX_PIN      PA2  //TX2
+
+#define SERIAL_PORT_COUNT       8
 
 #define DEFAULT_RX_TYPE         RX_TYPE_SERIAL
 #define SERIALRX_PROVIDER       SERIALRX_SBUS
@@ -85,6 +110,7 @@
 
 // *************** I2C ****************************
 #define USE_I2C
+#define USE_I2C_PULLUP
 #define USE_I2C_DEVICE_1
 #define I2C1_SCL                PB6
 #define I2C1_SDA                PB7
@@ -106,10 +132,10 @@
 #define CURRENT_METER_SCALE   179
 
 #define USE_LED_STRIP
-#define WS2811_PIN                      PA15
+#define WS2811_PIN                      PA15 // S5 pad for INAV
 
 #define USE_SPEKTRUM_BIND
-#define BIND_PIN                PA3
+#define BIND_PIN                PA3 //  RX2
 
 #define USE_SERIAL_4WAY_BLHELI_INTERFACE
 
