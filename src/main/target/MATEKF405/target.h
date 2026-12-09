@@ -1,18 +1,56 @@
 #pragma once
 
 #define TARGET_BOARD_IDENTIFIER "MKF4"
+
 #define USBD_PRODUCT_STRING  "MatekF4"
 
-#define LED0                    PC13
-#define LED0_INVERTED
-#define BEEPER                  PB9
+#define LED0                    PB9
+#define LED1                    PA14
+
+#define BEEPER                  PC13
 #define BEEPER_INVERTED
 
 // *************** Gyro & ACC (I2C1 on PB6/PB7) ****************
+#define USE_SPI
+#define USE_SPI_DEVICE_1
+
+#define SPI1_SCK_PIN            PA5
+#define SPI1_MISO_PIN           PA6
+#define SPI1_MOSI_PIN           PA7
+
 #define MPU_ADDRESS             0x68
 #define USE_IMU_MPU6500
 #define MPU6500_I2C_BUS         BUS_I2C1
 #define IMU_MPU6500_ALIGN       CW0_DEG
+
+// *************** SD Card **************************
+#define USE_SDCARD
+#define USE_SDCARD_SPI
+#define SDCARD_SPI_BUS          BUS_SPI3
+#define SDCARD_CS_PIN           PC1
+
+#define USE_SPI_DEVICE_3
+#define SPI3_SCK_PIN            PB3
+#define SPI3_MISO_PIN           PB4
+#define SPI3_MOSI_PIN           PB5
+
+#define ENABLE_BLACKBOX_LOGGING_ON_SDCARD_BY_DEFAULT
+
+// *************** M25P256 flash ********************
+#define USE_FLASHFS
+#define USE_FLASH_M25P16
+#define M25P16_SPI_BUS          BUS_SPI3
+#define M25P16_CS_PIN           PC0
+
+// *************** OSD *****************************
+#define USE_SPI_DEVICE_2
+#define SPI2_SCK_PIN            PB13
+#define SPI2_MISO_PIN           PB14
+#define SPI2_MOSI_PIN           PB15
+
+#define USE_MAX7456
+#define MAX7456_SPI_BUS         BUS_SPI2
+#define MAX7456_CS_PIN          PB10
 
 // *************** UART *****************************
 #define USE_VCP
@@ -41,32 +79,39 @@
 
 #define SERIAL_PORT_COUNT       6
 
-#define DEFAULT_RX_TYPE         RX_TYPE_PPM
-#define USE_RX_PPM
+#define DEFAULT_RX_TYPE         RX_TYPE_SERIAL
+#define SERIALRX_PROVIDER       SERIALRX_SBUS
+#define SERIALRX_UART           SERIAL_PORT_USART2
 
 // *************** I2C ****************************
 #define USE_I2C
 #define USE_I2C_DEVICE_1
 #define I2C1_SCL                PB6
 #define I2C1_SDA                PB7
+
 #define DEFAULT_I2C_BUS         BUS_I2C1
 
 // *************** ADC *****************************
 #define USE_ADC
 #define ADC_INSTANCE                ADC1
 #define ADC1_DMA_STREAM             DMA2_Stream0
-#define ADC_CHANNEL_1_PIN           PC4
-#define ADC_CHANNEL_2_PIN           PC5
-#define ADC_CHANNEL_3_PIN           PB0
+#define ADC_CHANNEL_1_PIN           PC5
+#define ADC_CHANNEL_2_PIN           PC4
+#define ADC_CHANNEL_3_PIN           PB1
 #define VBAT_ADC_CHANNEL            ADC_CHN_1
 #define CURRENT_METER_ADC_CHANNEL   ADC_CHN_2
 #define RSSI_ADC_CHANNEL            ADC_CHN_3
 
-#define DEFAULT_FEATURES        (FEATURE_CURRENT_METER | FEATURE_VBAT | FEATURE_TELEMETRY)
+#define DEFAULT_FEATURES        (FEATURE_OSD | FEATURE_CURRENT_METER | FEATURE_VBAT | FEATURE_TELEMETRY )
 #define CURRENT_METER_SCALE   179
 
 #define USE_LED_STRIP
-#define WS2811_PIN                      PB1
+#define WS2811_PIN                      PA15
+
+#define USE_SPEKTRUM_BIND
+#define BIND_PIN                PA3
+
+#define USE_SERIAL_4WAY_BLHELI_INTERFACE
 
 #define TARGET_IO_PORTA         0xffff
 #define TARGET_IO_PORTB         0xffff
