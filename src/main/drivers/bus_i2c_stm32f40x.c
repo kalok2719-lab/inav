@@ -35,6 +35,8 @@
 #include "drivers/light_led.h"
 
 #ifndef SOFT_I2C
+#undef I2C_TIMEOUT
+#define I2C_TIMEOUT 500
 
 static void i2cUnstick(IO_t scl, IO_t sda);
 
