@@ -335,7 +335,7 @@ static void i2cStateMachine(i2cBusState_t * i2cBusState, const timeUs_t currentT
                 }
 
                 *i2cBusState->buf++ = I2C_ReceiveData(I2Cx);
-                i2cBusState->len =- 2;
+                i2cBusState->len -= 2;
 
                 // This was the last successful byte
                 i2cBusState->txnOk = true;
