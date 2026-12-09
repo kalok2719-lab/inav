@@ -196,12 +196,8 @@ void i2cInit(I2CDevice device)
     scl = IOGetByTag(IO_TAG(SOFT_I2C_SCL));
     sda = IOGetByTag(IO_TAG(SOFT_I2C_SDA));
 
-    IOInit(scl, OWNER_I2C, RESOURCE_I2C_SCL, 0);
-    IOInit(sda, OWNER_I2C, RESOURCE_I2C_SDA, 0);
-    IOConfigGPIO(scl, IOCFG_OUT_OD);
-    IOConfigGPIO(sda, IOCFG_OUT_OD);
-    SCL_H;
-    SDA_H;
+    IOConfigGPIOAF(scl, IOCFG_OUT_OD, 0);
+    IOConfigGPIOAF(sda, IOCFG_OUT_OD, 0);
 }
 
 bool i2cWriteBuffer(I2CDevice device, uint8_t addr, uint8_t reg, uint8_t len, const uint8_t * data, bool allowRawAccess)
