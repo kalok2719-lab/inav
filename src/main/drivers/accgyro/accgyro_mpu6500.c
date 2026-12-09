@@ -114,6 +114,8 @@ static bool mpu6500DeviceDetect(busDevice_t * dev)
         busRead(dev, MPU_RA_WHO_AM_I, &tmp);
 
         switch (tmp) {
+            case 0x68:
+            case 0x72:
             case MPU6500_WHO_AM_I_CONST:
             case ICM20608G_WHO_AM_I_CONST:
             case ICM20601_WHO_AM_I_CONST:
