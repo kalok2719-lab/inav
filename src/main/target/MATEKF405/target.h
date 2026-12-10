@@ -1,18 +1,18 @@
 /*
- * This file is part of Cleanflight.
+- This file is part of Cleanflight.
  *
- * Cleanflight is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+- Cleanflight is free software: you can redistribute it and/or modify
+- it under the terms of the GNU General Public License as published by
+- the Free Software Foundation, either version 3 of the License, or
+- (at your option) any later version.
  *
- * Cleanflight is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+- Cleanflight is distributed in the hope that it will be useful,
+- but WITHOUT ANY WARRANTY; without even the implied warranty of
+- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with Cleanflight.  If not, see <http://www.gnu.org/licenses/>.
+- You should have received a copy of the GNU General Public License
+- along with Cleanflight.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 #pragma once
@@ -31,8 +31,9 @@
 #define USE_I2C_PULLUP
 #define MPU_ADDRESS             0x68
 #define USE_IMU_MPU6050
-#define MPU6050_I2C_BUS         BUS_I2C1
+#define MPU6050_I2C_BUS         BUS_I2C2
 #define IMU_MPU6050_ALIGN       CW0_DEG
+
 // *************** SD Card **************************
 #define USE_SDCARD
 #define USE_SDCARD_SPI
@@ -58,9 +59,9 @@
 #define SPI2_MISO_PIN   	    PB14
 #define SPI2_MOSI_PIN   	    PB15
 
-#define USE_MAX7456
+// #define USE_MAX7456
 #define MAX7456_SPI_BUS         BUS_SPI2
-#define MAX7456_CS_PIN          PB10
+// #define MAX7456_CS_PIN          PB10
 
 // *************** UART *****************************
 #define USE_VCP
@@ -102,26 +103,12 @@
 #define SERIALRX_UART           SERIAL_PORT_USART2
 
 // *************** I2C ****************************
-// SLC clash with WS2812 LED
-#ifdef MATEKF405OSD
-    // OSD - no native I2C
-    #define USE_I2C
-    #define USE_I2C_DEVICE_EMULATED
-    #define I2C_DEVICE_EMULATED_SHARES_UART3
-    #define SOFT_I2C
-    #define SOFT_I2C_SCL            PC10 //TX3 pad
-    #define SOFT_I2C_SDA            PC11 //RX3 pad
+#define USE_I2C
+#define USE_I2C_DEVICE_2
+#define I2C2_SCL                PB10
+#define I2C2_SDA                PB11
 
-    #define DEFAULT_I2C_BUS         BUS_I2C_EMULATED
-#else
-    // AIO / CTR / STD
-    #define USE_I2C
-    #define USE_I2C_DEVICE_1
-    #define I2C1_SCL                PB6
-    #define I2C1_SDA                PB7
-
-    #define DEFAULT_I2C_BUS         BUS_I2C1
-#endif
+#define DEFAULT_I2C_BUS         BUS_I2C2
 
 #define USE_BARO
 #define BARO_I2C_BUS                DEFAULT_I2C_BUS
