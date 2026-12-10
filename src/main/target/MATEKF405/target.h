@@ -28,29 +28,11 @@
 #define BEEPER_INVERTED
 
 // *************** Gyro & ACC **********************
-#define USE_SPI
-#define USE_SPI_DEVICE_1
-
-#define SPI1_SCK_PIN            PA5
-#define SPI1_MISO_PIN   	    PA6
-#define SPI1_MOSI_PIN   	    PA7
-
-#define MPU6500_CS_PIN          PC2
-#define MPU6500_SPI_BUS         BUS_SPI1
-
-#define MPU6000_CS_PIN          PC2
-#define MPU6000_SPI_BUS         BUS_SPI1
-
-#define USE_EXTI
-#define GYRO_INT_EXTI            PC3
-#define USE_MPU_DATA_READY_SIGNAL
-
-#define USE_IMU_MPU6500
-#define IMU_MPU6500_ALIGN       CW180_DEG
-
-#define USE_IMU_MPU6000
-#define IMU_MPU6000_ALIGN       CW270_DEG
-
+#define USE_I2C_PULLUP
+#define MPU_ADDRESS             0x68
+#define USE_IMU_MPU6050
+#define MPU6050_I2C_BUS         BUS_I2C1
+#define IMU_MPU6050_ALIGN       CW0_DEG
 // *************** SD Card **************************
 #define USE_SDCARD
 #define USE_SDCARD_SPI
