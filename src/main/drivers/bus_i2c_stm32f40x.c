@@ -508,7 +508,7 @@ void i2cInit(I2CDevice device)
     switch (i2c->speed) {
         case I2C_SPEED_400KHZ:
         default:
-            i2cInit.I2C_ClockSpeed = 400000;
+            i2cInit.I2C_ClockSpeed = 100000;
             break;
 
         case I2C_SPEED_800KHZ:
