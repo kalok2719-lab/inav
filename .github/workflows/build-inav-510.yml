@@ -8,10 +8,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Install ARM Toolchain
         run: |
@@ -26,7 +26,7 @@ jobs:
           ninja MATEKF405
 
       - name: Upload HEX Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: inav_5.1.0_MATEKF405
           path: build/inav_*_MATEKF405.hex
