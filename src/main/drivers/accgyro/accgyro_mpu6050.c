@@ -102,7 +102,7 @@ static void mpu6050AccAndGyroInit(gyroDev_t *gyro)
         mpu6050InitDone = true;
     }
 
-    busSetSpeed(gyro->busDev, BUS_SPEED_FAST);
+    // busSetSpeed(gyro->busDev, BUS_SPEED_FAST);
 }
 
 static void mpu6050AccInit(accDev_t *acc)
