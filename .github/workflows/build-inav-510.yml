@@ -1,32 +1,26 @@
-name: Build INAV 5.1.0 MATEKF405
-
+name: Build Clean 6.1.1 MATEKF405
 on:
   push:
     branches:
-      - custom-5.1.0
+      - clean-6.1.1
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Install ARM Toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-arm-none-eabi cmake ninja-build
-
       - name: Build MATEKF405
         run: |
-          mkdir build
-          cd build
+          mkdir build && cd build
           cmake -GNinja ..
           ninja MATEKF405
-
-      - name: Upload HEX Artifact
+      - name: Upload HEX
         uses: actions/upload-artifact@v4
         with:
-          name: inav_5.1.0_MATEKF405
-          path: build/inav_*_MATEKF405.hex
+          name: inav_6.1.1_MATEKF405
+          path: build/*.hex
