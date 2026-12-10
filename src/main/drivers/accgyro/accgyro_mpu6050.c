@@ -149,6 +149,9 @@ static mpuDetectionResult_e mpu6050DeviceDetect(busDevice_t * dev)
 
         busRead(dev, MPU_RA_WHO_AM_I, &in);
         in &= MPU_INQUIRY_MASK;
+        if (in == 0x70) {
+            return MPU6050_FULL_RESOLUTION;
+        }
         if (in == MPUx0x0_WHO_AM_I_CONST) {
             break;
         }
