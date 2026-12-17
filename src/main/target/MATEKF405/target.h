@@ -1,18 +1,18 @@
 /*
- * This file is part of Cleanflight.
+- This file is part of Cleanflight.
  *
- * Cleanflight is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+- Cleanflight is free software: you can redistribute it and/or modify
+- it under the terms of the GNU General Public License as published by
+- the Free Software Foundation, either version 3 of the License, or
+- (at your option) any later version.
  *
- * Cleanflight is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+- Cleanflight is distributed in the hope that it will be useful,
+- but WITHOUT ANY WARRANTY; without even the implied warranty of
+- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with Cleanflight.  If not, see <http://www.gnu.org/licenses/>.
+- You should have received a copy of the GNU General Public License
+- along with Cleanflight.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 #pragma once
@@ -47,6 +47,11 @@
 #define USE_IMU_MPU6000
 #define IMU_MPU6000_ALIGN       CW270_DEG
 
+#define USE_IMU_BMI160
+#define BMI160_SPI_BUS          BUS_SPI1
+#define BMI160_CS_PIN           PA4
+#define IMU_BMI160_ALIGN        CW0_DEG
+
 // *************** SPI3 ********************
 #define USE_SPI_DEVICE_3
 #define SPI3_SCK_PIN            PB3
@@ -79,7 +84,7 @@
 
 #define USE_MAX7456
 #define MAX7456_SPI_BUS         BUS_SPI2
-#define MAX7456_CS_PIN          PB10
+// #define MAX7456_CS_PIN          PB10
 
 // *************** UART *****************************
 #define USE_VCP
@@ -139,7 +144,11 @@
     #define I2C1_SCL                PB6
     #define I2C1_SDA                PB7
 
-    #define DEFAULT_I2C_BUS         BUS_I2C1
+    #define USE_I2C_DEVICE_2
+    #define I2C2_SCL                PB10
+    #define I2C2_SDA                PB11
+
+    #define DEFAULT_I2C_BUS         BUS_I2C2
 #endif
 
 #define USE_BARO
