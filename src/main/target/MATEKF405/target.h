@@ -82,7 +82,7 @@
 #define SPI2_MISO_PIN   	    PB14
 #define SPI2_MOSI_PIN   	    PB15
 
-#define USE_MAX7456
+// #define USE_MAX7456
 #define MAX7456_SPI_BUS         BUS_SPI2
 // #define MAX7456_CS_PIN          PB10
 
