@@ -1,0 +1,35 @@
+name: Build Custom STM32F405 Target
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Target folder name under src/main/target'
+        required: true
+        default: 'SPEEDYBEEF405V3'
+
+jobs:
+  build-target:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build cmake gcc-arm-none-eabi
+
+      - name: Configure and build target
+        run: |
+          mkdir -p build
+          cd build
+          cmake -DTARGET=${{ inputs.target }} -G Ninja ..
+          ninja ${{ inputs.target }}
+
+      - name: Upload HEX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: inav-${{ inputs.target }}-hex
+          path: build/*.hex
+          retention-days: 7
